@@ -1,0 +1,14 @@
+# Binary files — never apply line-ending conversion
+*.img    binary
+*.tar    binary
+*.tar.gz binary
+*.mach-o binary
+*.o      binary
+*.reloc  binary
+
+# Text files — normalize to LF in the repository
+*.md     text eol=lf
+*.py     text eol=lf
+*.c      text eol=lf
+*.h      text eol=lf
+*.m      text eol=lf

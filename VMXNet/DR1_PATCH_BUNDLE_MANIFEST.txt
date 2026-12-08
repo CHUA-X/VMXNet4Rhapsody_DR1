@@ -1,0 +1,51 @@
+Rhapsody DR1 VMXNet patch bundle
+
+Files:
+- VMXNet_DR1_setMulticastList.patch
+    sha256: d12862ea929b8569a871379d54833772957403988bead76f3c723c32bd787a6e
+    note: 源码方法级 patch。
+- VMXNet_driver_DR1_binary_patch.mach-o
+    sha256: 6fc26fda22cde3e43125d4bf5ab1a60d4bff4d3ebf88c6c067094ed3c9dad8cf
+    note: v1：仅 setMulticastList: 返回。
+- VMXNet_dd_v2a.img
+    sha256: 9f49dd165470ec093203755a23580c328dc497298998277294eb4b3e36b584ed
+    note: 【推荐】v2a 裸软盘：驱动自扇区0起，用 dd 读出，无需 mount。
+- VMXNet_dd_v2b.img
+    sha256: 63840476676b738003296f61abcabec359431f5e92aff396a83015a0d5a4adde
+    note: 【推荐】v2b 裸软盘：驱动自扇区0起，用 dd 读出，无需 mount。
+- VMXNet_patch_v2.iso
+    sha256: 7c51248f786bf93cc3afa81f749275c4170cddd8f3fde8cd77bec1909b2de5e7
+    note: ISO9660 含 V2A/B.BIN；注意：用户实测 DR1 对 ISO9660 读取有 bug，不推荐。
+- vmware_driver_floppy_DR1_patch_v2a.img
+    sha256: 247eb4ef76c594e939ae77ea10b67888bea9f4ad898c64c81f9a5bc3e8ef07ed
+    note: v2a DR1 驱动软盘，boot: 无 b 命令，不可直接加载，仅归档。
+- vmware_driver_floppy_DR1_patch_v2b.img
+    sha256: c13f7ce9e733c3a5e9043705b371bc31fa6ef9a5ace4512b1ddfdd4b4324aa0f
+    note: v2b DR1 驱动软盘，同上，仅归档。
+- VMXNet_patch_binary_v2a.flp
+    sha256: fe3b169d423060334259ab18983261c34bf845db1aa2a9913b7cf92bf82b90cc
+    note: v2a FAT12 软盘，需 mount_msdos，DR1 无此命令，仅归档。
+- VMXNet_patch_binary_v2b.flp
+    sha256: cd70467eb05cbce550efc76e7319969e2fa082caac8eaf149b990ce20f87205d
+    note: v2b FAT12 软盘，同上，仅归档。
+- serial_capture.py
+    sha256: 4d6a11e12af348778a9e68a46aacb212e2581990990f9da0d06423b2d0b8a62d
+    note: 串口 named pipe 抓取脚本。
+- 86box_serial_snippet.cfg
+    sha256: 9fabd2104be3c9a589fde74e566f9e6d1f231f1dc1ab9094d0871783a12cdea3
+    note: 86Box COM1 串口直通配置片段。
+- VMXNet-1.3.I.bs/VMXNet/VMXNet_reloc.tproj/VMXNet.m.patched
+    sha256: a5077c5dd6dac3e6311f95f7f88016e5550691ba1d22b9c09c66672461c4e5cf
+    note: v1 完整 patched 源码。
+
+CONFIRMED: boot: prompt accepts only "<device>kernel> <arguments>" (e.g. fd()mach_kernel).
+There is NO "b" command and no floppy-driver-load command. config=Default loads install-time drivers.
+DR1 /sbin has dd (dd.1 Berkeley 8.2) and /dev/fd0a, /dev/rfd0a, but NO mount_msdos.
+ISO9660 read is buggy on this DR1 install; ISO path deprecated.
+
+WORKING PATH:
+  1. Boot normally to desktop (VMXNet registration removed via Configure.app, so no ifconfig hang).
+  2. Open Terminal, run: dd if=/dev/rfd0a of=/tmp/V2A.BIN bs=39696 count=1
+  3. Verify size is 39696 bytes, then copy over the installed VMXNet_reloc.
+  4. Re-add VMXNet in Configure.app, reboot, check if Network interfaces: en0 is passed.
+  Test v2a first; if still hangs, repeat with VMXNet_dd_v2b.img / V2B.BIN.

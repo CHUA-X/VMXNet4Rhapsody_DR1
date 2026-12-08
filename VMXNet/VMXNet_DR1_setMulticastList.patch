@@ -1,0 +1,61 @@
+--- VMXNet.m:setMulticastList
++++ VMXNet.m.patched:setMulticastList
+@@ -1,48 +1,14 @@
+ - (void)setMulticastList:(BOOL)clearList
+ {
+-    volatile unsigned short	*mcast_table=(unsigned short *)lp->dd->LADRF;
+-    char	*addrs;
+-    int		i;
+-    int		j;
+-    int		bit;
+-    int		byte;
+-    unsigned int	crc;
+-    unsigned int	poly=CRC_POLYNOMIAL_LE;
+-
+-    /* clear the multicast filter */
+-    lp->dd->LADRF[0] = 0;
+-    lp->dd->LADRF[1] = 0;
+-
+-    if (!clearList)
+-    {
+-				/* Add addresses                             */
+-	for (i = 0; i < mar_cnt; i++)
+-	{
+-	    addrs = (char*)&mar_list[i].addr;
+-	    
+-				/* multicast address?                        */
+-	    if (!(*addrs & 1))
+-		continue;
+-    
+-	    crc = 0xffffffff;
+-	    for (byte = 0; byte < 6; byte++)
+-	    {
+-		for (bit = *addrs++, j = 0; j < 8; j++, bit >>= 1)
+-		{
+-		    int	test;
+-    
+-		    test = ((bit ^ crc) & 0x01);
+-		    crc >>= 1;
+-    
+-		    if (test)
+-			crc = crc ^ poly;
+-		} /* for */
+-	    } /* for */
+-	    crc = crc >> 26;
+-	    mcast_table [crc >> 4] |= 1 << (crc & 0xf);
+-	} /* for */
+-    } /* if */
+-    outl(VMXNET_CMD_UPDATE_LADRF, ioaddr + VMXNET_COMMAND_ADDR);	       
+-    
++    /*
++     * Rhapsody DR1 fix:
++     * Skip the LADRF table update.  On DR1 the original writes to
++     * lp->dd->LADRF[0] fault with Failed instruction exception (2,0,0)
++     * while the network interface is being configured.  Multicast
++     * filtering is not required for basic unicast connectivity.
++     */
++    IOLog("%s: setMulticastList: skipping LADRF update for DR1\n",
++          [self name]);
++    outl(VMXNET_CMD_UPDATE_LADRF, ioaddr + VMXNET_COMMAND_ADDR);
+     return;
+ } /* ()setMulticastList */
