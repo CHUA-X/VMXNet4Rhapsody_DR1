@@ -1,6 +1,6 @@
 # Rhapsody DR1 (x86) Network Driver Reverse-Engineering Notes
 
-# The whole aid is[here](./VMXNet/Rhapsody_DR1_VMXNet驱动改造_完整求助文档.md)
+# The whole aid is [here](Rhapsody_DR1_VMXNet驱动改造_完整求助文档.md)
 
 > ## ⚠️ STATUS: WORK IN PROGRESS — NOT FUNCTIONAL
 >
