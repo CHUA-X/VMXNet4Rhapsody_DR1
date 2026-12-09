@@ -1,5 +1,7 @@
 # Rhapsody DR1 (x86) Network Driver Reverse-Engineering Notes
 
+# The whole aid is[here](./VMXNet/Rhapsody_DR1_VMXNet驱动改造_完整求助文档.md)
+
 > ## ⚠️ STATUS: WORK IN PROGRESS — NOT FUNCTIONAL
 >
 > **This project did not succeed.** If you are looking for a driver that makes Rhapsody DR1

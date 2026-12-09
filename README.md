@@ -2,6 +2,8 @@
 
 [English version](README.en.md) · 中文版
 
+# 完整求助在[这里](./VMXNet/Rhapsody_DR1_VMXNet驱动改造_完整求助文档.md)
+
 > ## ⚠️ 状态：未完成 / 不可用于生产环境（WORK IN PROGRESS — NOT FUNCTIONAL）
 >
 > **这个项目没有成功。** 如果你正在找能让 Rhapsody DR1 在 VMware 里联网的驱动，
