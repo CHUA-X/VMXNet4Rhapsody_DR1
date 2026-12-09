@@ -2,7 +2,7 @@
 
 [English version](README.en.md) · 中文版
 
-# 完整求助在[这里](./VMXNet/Rhapsody_DR1_VMXNet驱动改造_完整求助文档.md)
+# 完整求助在[这里](Rhapsody_DR1_VMXNet驱动改造_完整求助文档.md)
 
 > ## ⚠️ 状态：未完成 / 不可用于生产环境（WORK IN PROGRESS — NOT FUNCTIONAL）
 >
