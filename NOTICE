@@ -1,0 +1,21 @@
+VMware VMXNet driver for Rhapsody DR1 (x86)
+
+LICENSING
+=========
+This repository is licensed under the GNU General Public License v3
+(see the LICENSE file), with the following component-specific notes:
+
+1. Driver source (src/VMXNet.m and proof/original-src/VMXNet.m)
+   Copyright (c) 2005-2007 Jens Heise. Ported from the Linux vmxnet2 driver.
+   Originally licensed "GPL v2 or any later version"; used here under GPL v3.
+   The upstream source is included essentially unmodified; the two header
+   shims in src/kern and src/sys are environment workarounds, not driver changes.
+   The original upstream copyright and license notice is preserved.
+
+2. Build scripts, tools, and documentation in this repository
+   Copyright (c) repository contributors, licensed under GPL v3.
+
+3. Any VMware-origin reference material, if present, is distributed under
+   its own license and is not represented as GPL.
+
+No warranty is provided. See LICENSE for the full terms.

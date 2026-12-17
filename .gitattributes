@@ -1,2 +1,16 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# These files are compiled/consumed by NeXTSTEP / OPENSTEP / Rhapsody tools.
+# They MUST keep LF endings on every platform - CRLF breaks the compiler
+# (stray '\') and the kl_ld load-command parser. Never let Git convert them.
+*.m        text eol=lf
+*.h        text eol=lf
+*.c        text eol=lf
+*.sh       text eol=lf
+*.sect     text eol=lf
+*.table    text eol=lf
+*.strings  text eol=lf
+.gitignore text eol=lf
+*.md       text eol=lf
+
+# Binary files - never touch
+*.img      binary
+*.o        binary
